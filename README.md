@@ -37,8 +37,21 @@ This is a quick concept test, not a benchmark. It trains **one 1B-parameter Mixt
 The training data is **32 hand-picked WikiText-103 articles** from clearly separate topics. The question is whether the experts specialize by article and topic, and whether the glued tiers follow that structure. **The full suite should finish in about 30 minutes** on a single laptop GPU.
 
 > **Status:** built and run. The full suite (8 runs) took **22.6 min** on an RTX 4070 Laptop GPU. The sections from *The idea* to *Repo layout* are the original build brief. *What actually ran* lists where the implementation departs from it, and *Results* has the numbers.
->
-> **Short answer:** at this scale the experts route by **token type** (function words, punctuation, determiners), **not by topic**, and gluing does not create topic- or area-level experts. On the efficiency side, **one set of progressively glued weights serves all three tiers**, 0.1–0.2 nats behind the from-scratch tiers, with no forgetting of Small.
+
+## Verdict
+
+**As a way to train and serve tiers, gluing works. As a story about experts specializing by topic, it doesn't.**
+
+| Question | Answer | Evidence |
+|---|---|---|
+| 1. Do the experts specialize by topic? | **Barely: they specialize by token type.** | Topic NMI 0.004–0.026, against 0.10–0.19 for token type. The experts handle function words, punctuation, determiners and sentence ends. |
+| 2. Does gluing follow that structure? | **No.** | Large experts don't line up with areas (area NMI ≤ 0.006). Glue partners are no more alike in topic than other pairs, and re-pairing them by topic didn't help. |
+| 3. Does progressive gluing reach a tier's quality with less compute? | **Not quite.** | At equal FLOPs: Large 6.90 vs 6.88 from scratch (close), Medium 6.95 vs 6.81, Small 7.01 vs 6.84. |
+| 4. Can one set of weights serve all tiers without the smaller ones getting worse? | **Yes: the clearest positive result.** | The mixed-tier run serves Small / Medium / Large at 6.95 / 6.96 / 7.01, 0.1–0.2 nats behind separately trained models. Small kept improving after training moved on to Medium and Large. A model trained at one tier breaks when read at another (up to 13.7). |
+
+The tiers-as-a-dial idea from *Motivation* holds up: zero-initialized glue lets a bigger tier start exactly where its members left off, so earlier tiers are never overwritten. What doesn't appear is the hoped-for hierarchy, such as four sport experts merging into one sport expert. The routers split on token type even though the topic information is in the hidden states: an *untrained* random router reading the Dense model's hidden states tracks topic better than any trained router.
+
+Caveats: one seed per run, 117 optimizer steps, and validation losses still around 6.8–7.0, so the model is far from memorizing the text. These results are indicative, not conclusive. Details are in *Results* and *Plain answers* below.
 
 ## The idea
 
