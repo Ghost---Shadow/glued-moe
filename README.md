@@ -22,7 +22,7 @@ Related ideas exist:
 - **Nested networks** such as slimmable networks, Once-for-All and MatFormer train smaller sub-models inside a larger one.
 - **Sparse upcycling** turns a trained dense model into an MoE.
 
-This project goes the other way within an MoE, from fine experts to coarser glued ones. It also asks a question these ideas leave open: **if experts specialize, do the glued tiers inherit that structure?** For example, do four experts that each learned a sport merge into one expert for sport?
+This project goes the other way within an MoE, from fine experts to coarser glued ones. It also asks a question these ideas leave open: **if experts specialize, do the glued tiers inherit that structure?** For example, do four experts that each learned a sport merge into one expert for sport? *Is the idea new?* below compares it with the closest prior work.
 
 This is a small concept test on one laptop GPU, so its results are indicative, not conclusive. It's built to answer four questions:
 1. Do the experts specialize by topic, or by something else, such as token type?
@@ -390,6 +390,53 @@ Small's validation loss in `progressive` was 7.13 / 7.09 / 7.05 / 7.01 at steps 
    - scratch_medium read at Large: 13.7, because two independently trained pairs are summed with no glue
 
    A Dense-trained model sliced into tiers is worse still (8.4–10.6).
+
+## Is the idea new? Related work
+
+**Short answer: as far as a literature search in December 2026 could tell, the combination is new, but each ingredient has close precedents.** No paper turned up that does all three of these together:
+1. builds an MoE whose fine experts are **glued in fixed groups into coarser experts through learned dense cross-connections between their hidden layers**. This is why each expert here has two hidden layers: with one, gluing would add nothing.
+2. lets the **same checkpoint run at a chosen expert granularity** (Small, Medium, Large or Dense), with one router serving every tier through group-mean logits.
+3. trains **fine-to-coarse**, unlocking each tier's glue from exactly zero so that each new tier starts as the sum of its members.
+
+The nearest neighbours, and how they differ:
+
+| Work | What it shares with glued-moe | How it differs |
+|---|---|---|
+| **Recursive Block-Diagonal Coupling (RBDC)** [16] | Almost the same growth mechanism. Narrow models are trained first, then coupled pairwise into a block-diagonal wide model whose off-diagonal blocks start at zero and are trained, recursively (quarter → half → full width). | Dense vision models, not an MoE. There is no router, and the narrow models are scaffolding for one final wide model rather than tiers served from one checkpoint. |
+| **MoSE: Mixture of Slimmable Experts** [14] | An MoE whose compute can be chosen at inference from one checkpoint, by running each routed expert at a chosen width. | Widths are nested *prefixes* of a single expert's hidden units (slimming inside an expert), not separate experts glued together. No cross-connections between experts, and no fine-to-coarse schedule. |
+| **Matryoshka MoE (M-MoE)** [13] | Elastic MoE inference with a coarse-to-fine structure learned in training. | Elastic in the *number* of top-k experts. This is closer to the no-glue top-4 baseline here (experiment 5) than to gluing, and experts don't fuse into bigger ones. |
+| **Mixture of Nested Experts (MoNE)** [12] | A router chooses among experts of different sizes that share weights. | The experts are nested MatFormer-style slices of one network, picked per token for vision. No glue. |
+| **MatFormer** [5], **Flextron** [6], **Slimmable networks** [3], **Once-for-All** [4] | Many model sizes in one set of weights, selected at deployment. | Dense nested sub-networks: smaller models are slices of bigger ones. Glued-moe builds bigger experts *from* smaller ones and keeps the MoE sparsity. |
+| **Net2Net** [7] and function-preserving growth | Growing a network while initially preserving its function (here: zero-initialized glue). | Generic widening or deepening of dense networks. Not MoE tiers. |
+| **Sparse upcycling** [8] | Reuses trained weights to start a model of a different shape. | Goes dense → MoE by copying an FFN into experts. Glued-moe goes fine experts → coarse experts within an MoE. |
+| **Fine-grained MoE** (DeepSeekMoE [9], granularity scaling laws [10]) | Treats expert size (granularity) as the key design variable. | Granularity is fixed when training starts. Here it is a dial at inference. |
+| **Expert merging** (e.g. SLEM [17]) | Combines experts into fewer, larger ones. | Post-hoc compression of a trained MoE. No learned cross-connections, and no tier that keeps working at the original granularity. |
+| **Grouped MoE (GMoE)** [18] | "Groups" in an MoE. | Splits the *hidden state* into low-dimensional groups, each with its own router and expert pool. Unrelated to gluing experts. |
+
+**The routing result is expected, not new.** The OpenMoE authors found that routing depends mostly on token identity and not on context, which they call "context-independent specialization" [11]. The Mixtral paper found no clear topic specialization across Pile domains and more structure by syntax [15]. The finding here, token-type experts and almost no topic experts, matches both. It extends them to glued tiers: coarser experts inherit the same token-type split rather than forming topic or area experts.
+
+**Caveat.** This was a set of targeted web searches (results mostly from arXiv, the ACL Anthology and conference pages) in December 2026, with the three closest papers checked against their abstracts and method sections. It can show that close neighbours exist, but it cannot prove that nobody has done exactly this, especially in work that is unpublished, non-English or not on arXiv. If you know of a closer match, please open an issue.
+
+### Bibliography
+
+1. N. Shazeer et al. *Outrageously Large Neural Networks: The Sparsely-Gated Mixture-of-Experts Layer.* ICLR 2017. [arXiv:1701.06538](https://arxiv.org/abs/1701.06538)
+2. W. Fedus, B. Zoph, N. Shazeer. *Switch Transformers: Scaling to Trillion Parameter Models with Simple and Efficient Sparsity.* JMLR 2022. [arXiv:2101.03961](https://arxiv.org/abs/2101.03961)
+3. J. Yu et al. *Slimmable Neural Networks.* ICLR 2019. [arXiv:1812.08928](https://arxiv.org/abs/1812.08928)
+4. H. Cai et al. *Once-for-All: Train One Network and Specialize it for Efficient Deployment.* ICLR 2020. [arXiv:1908.09791](https://arxiv.org/abs/1908.09791)
+5. Devvrit, S. Kudugunta, A. Kusupati et al. *MatFormer: Nested Transformer for Elastic Inference.* NeurIPS 2024. [arXiv:2310.07707](https://arxiv.org/abs/2310.07707)
+6. R. Cai, S. Muralidharan et al. *Flextron: Many-in-One Flexible Large Language Model.* ICML 2024. [arXiv:2406.10260](https://arxiv.org/abs/2406.10260)
+7. T. Chen, I. Goodfellow, J. Shlens. *Net2Net: Accelerating Learning via Knowledge Transfer.* ICLR 2016. [arXiv:1511.05641](https://arxiv.org/abs/1511.05641)
+8. A. Komatsuzaki et al. *Sparse Upcycling: Training Mixture-of-Experts from Dense Checkpoints.* ICLR 2023. [arXiv:2212.05055](https://arxiv.org/abs/2212.05055)
+9. D. Dai et al. *DeepSeekMoE: Towards Ultimate Expert Specialization in Mixture-of-Experts Language Models.* ACL 2024. [arXiv:2401.06066](https://arxiv.org/abs/2401.06066)
+10. J. Krajewski et al. *Scaling Laws for Fine-Grained Mixture of Experts.* 2024. [arXiv:2402.07871](https://arxiv.org/abs/2402.07871)
+11. F. Xue et al. *OpenMoE: An Early Effort on Open Mixture-of-Experts Language Models.* ICML 2024. [arXiv:2402.01739](https://arxiv.org/abs/2402.01739)
+12. G. Jain et al. *Mixture of Nested Experts: Adaptive Processing of Visual Tokens.* NeurIPS 2024. [arXiv:2407.19985](https://arxiv.org/abs/2407.19985)
+13. Y. Wang et al. *Training Matryoshka Mixture-of-Experts for Elastic Inference-Time Expert Utilization.* EMNLP 2026. [arXiv:2509.26520](https://arxiv.org/abs/2509.26520)
+14. N. Tastan et al. *MoSE: Mixture of Slimmable Experts for Efficient and Adaptive Language Models.* ICML 2026. [arXiv:2602.06154](https://arxiv.org/abs/2602.06154)
+15. A. Q. Jiang et al. *Mixtral of Experts.* 2024. [arXiv:2401.04088](https://arxiv.org/abs/2401.04088)
+16. M. Henry et al. *Recursive Block-Diagonal Coupling for Resource-Efficient Training of Vision Models.* 2026. [arXiv:2605.23656](https://arxiv.org/abs/2605.23656)
+17. *SLEM: Spectrum-Aware Latent Expert Merging.* 2026. [arXiv:2610.16484](https://arxiv.org/abs/2610.16484)
+18. C. Wang et al. (Meituan LongCat Team). *Grouped Mixture-of-Experts.* 2026. [arXiv:2611.36205](https://arxiv.org/abs/2611.36205)
 
 ## Authors
 
