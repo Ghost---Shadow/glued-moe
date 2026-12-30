@@ -1,0 +1,246 @@
+source: Salesforce/wikitext, wikitext-103-raw-v1, train split
+match: exact title from the top-level ' = Title = ' line (WikiText spacing, e.g. 'Triton
+  ( moon )', '@-@' for hyphens)
+split: 'train articles: first 90% train, last 10% validation; unseen articles: never
+  trained on, routing probe only'
+articles:
+- title: Triton ( moon )
+  area: Science
+  topic: Astronomy
+  role: train
+  words: 4337
+- title: Proxima Centauri
+  area: Science
+  topic: Astronomy
+  role: train
+  words: 3362
+- title: Haumea
+  area: Science
+  topic: Astronomy
+  role: unseen
+  words: 3900
+- title: Antimony
+  area: Science
+  topic: Chemistry
+  role: train
+  words: 4738
+- title: Tungsten
+  area: Science
+  topic: Chemistry
+  role: train
+  words: 4073
+- title: Osmium
+  area: Science
+  topic: Chemistry
+  role: unseen
+  words: 3014
+- title: Alpine chough
+  area: Science
+  topic: Birds
+  role: train
+  words: 3048
+- title: Mistle thrush
+  area: Science
+  topic: Birds
+  role: train
+  words: 3675
+- title: Brolga
+  area: Science
+  topic: Birds
+  role: unseen
+  words: 2562
+- title: Hurricane Carla
+  area: Science
+  topic: Tropical cyclones
+  role: train
+  words: 4356
+- title: Typhoon Karen
+  area: Science
+  topic: Tropical cyclones
+  role: train
+  words: 3754
+- title: Hurricane Iniki
+  area: Science
+  topic: Tropical cyclones
+  role: unseen
+  words: 2740
+- title: Shay Given
+  area: Sport
+  topic: Association football
+  role: train
+  words: 4642
+- title: Marouane Chamakh
+  area: Sport
+  topic: Association football
+  role: train
+  words: 4113
+- title: Jimmy Speirs
+  area: Sport
+  topic: Association football
+  role: unseen
+  words: 2792
+- title: Lou Groza
+  area: Sport
+  topic: American football
+  role: train
+  words: 3314
+- title: Marion Motley
+  area: Sport
+  topic: American football
+  role: train
+  words: 3152
+- title: Ryan Leaf
+  area: Sport
+  topic: American football
+  role: unseen
+  words: 4651
+- title: Joe Darling
+  area: Sport
+  topic: Cricket
+  role: train
+  words: 4181
+- title: Archie Jackson
+  area: Sport
+  topic: Cricket
+  role: train
+  words: 3514
+- title: Colin McCool
+  area: Sport
+  topic: Cricket
+  role: unseen
+  words: 3582
+- title: Hoyt Wilhelm
+  area: Sport
+  topic: Baseball
+  role: train
+  words: 3539
+- title: Herb Pennock
+  area: Sport
+  topic: Baseball
+  role: train
+  words: 2691
+- title: Joe Nathan
+  area: Sport
+  topic: Baseball
+  role: unseen
+  words: 4156
+- title: Agrippina ( opera )
+  area: Music
+  topic: Opera
+  role: train
+  words: 4314
+- title: Robert le diable
+  area: Music
+  topic: Opera
+  role: train
+  words: 4699
+- title: Orfeo ed Euridice
+  area: Music
+  topic: Opera
+  role: unseen
+  words: 4274
+- title: Jane Joseph
+  area: Music
+  topic: Composers
+  role: train
+  words: 4849
+- title: Joseph Parry
+  area: Music
+  topic: Composers
+  role: train
+  words: 4824
+- title: Leo Ornstein
+  area: Music
+  topic: Composers
+  role: unseen
+  words: 3151
+- title: Cater 2 U
+  area: Music
+  topic: Pop singles
+  role: train
+  words: 4049
+- title: California King Bed
+  area: Music
+  topic: Pop singles
+  role: train
+  words: 2715
+- title: Loverboy ( Mariah Carey song )
+  area: Music
+  topic: Pop singles
+  role: unseen
+  words: 3707
+- title: Modern Life Is Rubbish
+  area: Music
+  topic: Rock albums
+  role: train
+  words: 3675
+- title: Ocean Rain
+  area: Music
+  topic: Rock albums
+  role: train
+  words: 3020
+- title: South of Heaven
+  area: Music
+  topic: Rock albums
+  role: unseen
+  words: 2583
+- title: Guitar Hero ( video game )
+  area: Film, TV and games
+  topic: Video games
+  role: train
+  words: 3247
+- title: Yoshi 's Island
+  area: Film, TV and games
+  topic: Video games
+  role: train
+  words: 3752
+- title: Blue Dragon
+  area: Film, TV and games
+  topic: Video games
+  role: unseen
+  words: 3861
+- title: Trials and Tribble @-@ ations
+  area: Film, TV and games
+  topic: TV episodes
+  role: train
+  words: 3939
+- title: I Am Unicorn
+  area: Film, TV and games
+  topic: TV episodes
+  role: train
+  words: 3801
+- title: Fishsticks ( South Park )
+  area: Film, TV and games
+  topic: TV episodes
+  role: unseen
+  words: 3265
+- title: When Harry Met Sally ...
+  area: Film, TV and games
+  topic: Films
+  role: train
+  words: 3974
+- title: 'Tucker : The Man and His Dream'
+  area: Film, TV and games
+  topic: Films
+  role: train
+  words: 3207
+- title: 2012 ( film )
+  area: Film, TV and games
+  topic: Films
+  role: unseen
+  words: 3194
+- title: Gilly Roach
+  area: Film, TV and games
+  topic: Soap opera characters
+  role: train
+  words: 4850
+- title: Toyah Battersby
+  area: Film, TV and games
+  topic: Soap opera characters
+  role: train
+  words: 4796
+- title: Sunny Lee
+  area: Film, TV and games
+  topic: Soap opera characters
+  role: unseen
+  words: 2833

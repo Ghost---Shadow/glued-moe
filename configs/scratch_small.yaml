@@ -1,0 +1,4 @@
+# Experiment 4: the small tier trained alone from scratch (its whole 1h x 1h W2 blocks start random).
+name: scratch_small
+init_g: 1
+phases: [{tiers: [small], frac: 1}]

@@ -1,0 +1,8 @@
+# Experiment 6: after the Small phase, re-pair sub-experts by routing-profile similarity, then continue as progressive.
+name: progressive_repaired
+repair: true
+init_g: 1
+phases:
+  - {tiers: [small], frac: 4}
+  - {tiers: [medium], frac: 2}
+  - {tiers: [large], frac: 1}

@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it using the metadata below."
+type: software
+title: "glued-moe: One MoE, three tiers — progressively glued experts sharing a single set of weights"
+abstract: >-
+  A concept test of a Mixture-of-Experts transformer whose experts can be glued
+  into larger experts with dense cross-connections, so that one set of weights
+  serves Small, Medium, Large and fully dense tiers. Experts are trained at the
+  finest granularity first and glued progressively, and the project measures
+  whether experts specialize by topic and whether the glued tiers follow that
+  structure.
+authors:
+  - given-names: Souradeep
+    family-names: Nanda
+  - name: Claude
+repository-code: "https://github.com/Ghost---Shadow/glued-moe"
+url: "https://github.com/Ghost---Shadow/glued-moe"
+license: MIT
+version: 0.1.0
+date-released: 2026-12-30
+keywords:
+  - mixture of experts
+  - transformer
+  - language model
+  - expert gluing
+  - progressive training
+  - conditional computation

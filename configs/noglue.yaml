@@ -1,0 +1,6 @@
+# Experiment 5: no-glue baseline. Top-4 of 16 sub-experts chosen freely, block-diagonal W2 only.
+name: noglue
+init_g: 1
+phases: [{tiers: [top4], frac: 1}]
+eval_tiers: [top4]
+final_tiers: [top4, small, medium, large, dense]

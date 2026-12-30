@@ -1,0 +1,5 @@
+# Experiment 1: the fully glued model (all 16 sub-experts, full H x H W2), from scratch.
+name: dense
+init_g: 16
+phases: [{tiers: [dense], frac: 1}]
+eval_tiers: [dense]

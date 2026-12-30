@@ -221,3 +221,8 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# glued-moe
+data/cache/
+results/runs/*/routing.npz
+results/runs/*/*.pt

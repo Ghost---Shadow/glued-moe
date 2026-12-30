@@ -1,0 +1,8 @@
+# Experiment 3: same schedule as progressive, but each micro-batch samples one tier from those unlocked so far.
+name: progressive_mixed
+mixed: true
+init_g: 1
+phases:
+  - {tiers: [small], frac: 4}
+  - {tiers: [medium], frac: 2}
+  - {tiers: [large], frac: 1}

@@ -1,0 +1,25 @@
+# Shared settings; each experiment YAML overrides what it needs.
+model:
+  vocab: 50257
+  ctx: 512
+  d_model: 1536
+  n_layer: 14
+  n_head: 12
+  n_sub: 16
+  ffn_mult: 4
+  grad_ckpt: true
+seed: 0
+micro_batch: 8          # sequences of 512 tokens
+accum: 1                # -> 4096 tokens per optimizer step
+token_budget: 480000
+lr: 5.0e-4
+min_lr_frac: 0.2
+warmup_frac: 0.1
+weight_decay: 0.0
+grad_clip: 1.0
+aux_coef: 0.01
+n_evals: 6
+print_every: 10
+init_g: 1               # group size whose W2 blocks start random; larger blocks start at zero
+mixed: false
+repair: false

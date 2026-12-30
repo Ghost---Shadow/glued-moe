@@ -1,0 +1,4 @@
+# Experiment 4: the medium tier trained alone from scratch (its whole 2h x 2h W2 blocks start random).
+name: scratch_medium
+init_g: 2
+phases: [{tiers: [medium], frac: 1}]

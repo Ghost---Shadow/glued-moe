@@ -1,0 +1,4 @@
+# Experiment 4: the large tier trained alone from scratch (its whole 4h x 4h W2 blocks start random).
+name: scratch_large
+init_g: 4
+phases: [{tiers: [large], frac: 1}]

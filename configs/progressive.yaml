@@ -1,0 +1,7 @@
+# Experiment 2: Small, then Medium (pair cross-blocks start at zero), then Large (quad cross-blocks start at zero).
+name: progressive
+init_g: 1
+phases:
+  - {tiers: [small], frac: 4}
+  - {tiers: [medium], frac: 2}
+  - {tiers: [large], frac: 1}

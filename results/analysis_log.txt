@@ -1,0 +1,62 @@
+C:\Users\soura\Desktop\Dump\glued-moe\glued_moe\eval.py:267: RuntimeWarning: Mean of empty slice
+  win.append(S[same & off].mean())
+C:\Users\soura\AppData\Roaming\Python\Python311\site-packages\numpy\_core\_methods.py:142: RuntimeWarning: invalid value encountered in scalar divide
+  ret = ret.dtype.type(ret / rcount)
+C:\Users\soura\Desktop\Dump\glued-moe\glued_moe\eval.py:268: RuntimeWarning: Mean of empty slice
+  btw.append(S[~same & off].mean())
+C:\Users\soura\Desktop\Dump\glued-moe\glued_moe\eval.py:267: RuntimeWarning: Mean of empty slice
+  win.append(S[same & off].mean())
+C:\Users\soura\AppData\Roaming\Python\Python311\site-packages\numpy\_core\_methods.py:142: RuntimeWarning: invalid value encountered in scalar divide
+  ret = ret.dtype.type(ret / rcount)
+C:\Users\soura\Desktop\Dump\glued-moe\glued_moe\eval.py:267: RuntimeWarning: Mean of empty slice
+  win.append(S[same & off].mean())
+C:\Users\soura\AppData\Roaming\Python\Python311\site-packages\numpy\_core\_methods.py:142: RuntimeWarning: invalid value encountered in scalar divide
+  ret = ret.dtype.type(ret / rcount)
+C:\Users\soura\Desktop\Dump\glued-moe\glued_moe\eval.py:267: RuntimeWarning: Mean of empty slice
+  win.append(S[same & off].mean())
+C:\Users\soura\AppData\Roaming\Python\Python311\site-packages\numpy\_core\_methods.py:142: RuntimeWarning: invalid value encountered in scalar divide
+  ret = ret.dtype.type(ret / rcount)
+C:\Users\soura\Desktop\Dump\glued-moe\glued_moe\eval.py:268: RuntimeWarning: Mean of empty slice
+  btw.append(S[~same & off].mean())
+analysed dense
+analysed noglue
+analysed progressive
+analysed progressive_mixed
+analysed progressive_repaired
+analysed scratch_large
+analysed scratch_medium
+analysed scratch_small
+                     run    tier  train_loss   val_loss  nmi_topic  nmi_topic_shuf  nmi_area  nmi_tokcat  usage_entropy
+0                  dense   small    7.759655   8.430501   0.006418        0.000675  0.003357    0.036629       0.198293
+1                  dense  medium    7.735481   8.896462   0.039583        0.001587  0.040090    0.031315       0.242003
+2                  dense   large    9.252129  10.608849   0.062695        0.000877  0.027694    0.043487       0.751712
+3                  dense   dense    6.038377   6.763678        NaN             NaN       NaN         NaN            NaN
+4                 noglue    top4    6.247488   6.894836   0.009474        0.002485  0.004659    0.158855       0.648526
+5                 noglue   small    6.320082   6.953578   0.010116        0.002224  0.005103    0.168490       0.633329
+6                 noglue  medium    7.137900   7.697304   0.005161        0.001254  0.002912    0.114837       0.599682
+7                 noglue   large    7.054608   7.606219   0.002470        0.000674  0.001592    0.088729       0.648092
+8                 noglue   dense    7.394616   7.825280        NaN             NaN       NaN         NaN            NaN
+9            progressive   small    6.414880   7.008817   0.016628        0.002033  0.010132    0.193107       0.552569
+10           progressive  medium    6.328483   6.944998   0.010080        0.001577  0.004977    0.163083       0.692995
+11           progressive   large    6.304620   6.903994   0.009811        0.000871  0.006542    0.129713       0.773422
+12           progressive   dense    6.997487   7.441766        NaN             NaN       NaN         NaN            NaN
+13     progressive_mixed   small    6.319709   6.951281   0.015485        0.002808  0.005037    0.158086       0.742555
+14     progressive_mixed  medium    6.330737   6.959230   0.009943        0.001418  0.003492    0.159571       0.764781
+15     progressive_mixed   large    6.377456   7.011760   0.004306        0.000960  0.001806    0.103950       0.799782
+16     progressive_mixed   dense    6.826941   7.346024        NaN             NaN       NaN         NaN            NaN
+17  progressive_repaired   small    6.387134   7.001767   0.011102        0.002486  0.004790    0.171944       0.563591
+18  progressive_repaired  medium    6.392852   7.008840   0.008928        0.001513  0.003624    0.156487       0.726835
+19  progressive_repaired   large    6.331326   6.956300   0.005260        0.000658  0.002736    0.118607       0.820155
+20  progressive_repaired   dense    7.221128   7.687912        NaN             NaN       NaN         NaN            NaN
+21         scratch_large   small    7.121745   7.772064   0.005443        0.000846  0.002217    0.054845       0.214001
+22         scratch_large  medium    6.762600   7.442084   0.006337        0.000811  0.003632    0.106453       0.359045
+23         scratch_large   large    6.142822   6.834898   0.005577        0.000630  0.001950    0.096220       0.895492
+24         scratch_large   dense    7.242615   7.771293        NaN             NaN       NaN         NaN            NaN
+25        scratch_medium   small    6.311297   6.989027   0.043858        0.002926  0.024083    0.099746       0.641737
+26        scratch_medium  medium    6.120957   6.806232   0.026036        0.001580  0.015829    0.120548       0.842655
+27        scratch_medium   large   13.701160  13.682704   0.006257        0.000773  0.004315    0.085529       0.710648
+28        scratch_medium   dense    9.449469   9.702200        NaN             NaN       NaN         NaN            NaN
+29         scratch_small   small    6.202560   6.844683   0.021791        0.002707  0.009850    0.168294       0.837976
+30         scratch_small  medium    6.515781   7.098549   0.007443        0.001145  0.004128    0.120683       0.714781
+31         scratch_small   large    7.207036   7.654882   0.003351        0.000771  0.001941    0.099265       0.675010
+32         scratch_small   dense    7.376053   7.771935        NaN             NaN       NaN         NaN            NaN
