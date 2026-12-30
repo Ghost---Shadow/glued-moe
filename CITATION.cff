@@ -8,7 +8,10 @@ abstract: >-
   serves Small, Medium, Large and fully dense tiers. Experts are trained at the
   finest granularity first and glued progressively, and the project measures
   whether experts specialize by topic and whether the glued tiers follow that
-  structure.
+  structure. In a 1B-parameter run on 32 WikiText-103 articles, the experts
+  route by token type rather than topic, and gluing does not create topic- or
+  area-level experts, but one set of progressively glued weights serves all
+  three tiers with no forgetting of the smaller ones.
 authors:
   - given-names: Souradeep
     family-names: Nanda
@@ -25,3 +28,7 @@ keywords:
   - expert gluing
   - progressive training
   - conditional computation
+  - sparse models
+  - model scaling
+  - expert specialization
+  - interpretability
